@@ -1,0 +1,32 @@
+{
+  "usiVersion": "0.1-draft",
+  "messageType": "analysis_result",
+  "requestId": "urn:example:usi:abstain-001",
+  "content": {
+    "modality": "text",
+    "language": "en"
+  },
+  "analysis": {
+    "authorContext": {
+      "interpretationStatus": "uncertain",
+      "expressedAffect": [],
+      "communicativeIntents": []
+    },
+    "audienceResponseHypotheses": []
+  },
+  "recommendations": [],
+  "policy": {
+    "abstained": true,
+    "abstentionReasons": [
+      "INSUFFICIENT_CONTEXT"
+    ],
+    "automaticActionPermitted": false,
+    "userChoiceRequired": true,
+    "safetyFlags": []
+  },
+  "provenance": {
+    "providerId": "usi-reference-example",
+    "providerType": "rule-based",
+    "processingNotice": "No recommendation is safer than an unsupported inference."
+  }
+}

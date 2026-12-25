@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/usi/spec/0.1/usi-core-exchange.schema.json",
+  "title": "USI Core Exchange 0.1 (Draft)",
+  "description": "Draft interoperable exchange object for human-centred response recommendations. Not a published standard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "usiVersion",
+    "messageType",
+    "requestId",
+    "content",
+    "analysis",
+    "recommendations",
+    "policy",
+    "provenance"
+  ],
+  "properties": {
+    "usiVersion": {
+      "const": "0.1-draft"
+    },
+    "messageType": {
+      "enum": [
+        "analysis_result"
+      ]
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content": {
+      "$ref": "#/$defs/content"
+    },
+    "analysis": {
+      "$ref": "#/$defs/analysis"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recommendation"
+      }
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Namespaced extension data; consumers must ignore unknown extension members."
+    }
+  },
+  "$defs": {
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modality"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "modality": {
+          "const": "text"
+        },
+        "language": {
+          "type": "string",
+          "description": "BCP 47 language tag when known."
+        },
+        "textDigest": {
+          "type": "string",
+          "description": "Optional digest; avoid echoing raw content in logs."
+        },
+        "contextHints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "epistemicStatus"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "vocabulary": {
+          "type": "string"
+        },
+        "epistemicStatus": {
+          "enum": [
+            "author-provided",
+            "inferred-from-content",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidenceMeaning": {
+          "type": "string"
+        },
+        "rationaleCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorContext",
+        "audienceResponseHypotheses"
+      ],
+      "properties": {
+        "authorContext": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "interpretationStatus"
+          ],
+          "properties": {
+            "interpretationStatus": {
+              "enum": [
+                "available",
+                "uncertain",
+                "not-assessed"
+              ]
+            },
+            "expressedAffect": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/annotation"
+              }
+            },
+            "communicativeIntents": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/annotation"
+              }
+            }
+          }
+        },
+        "audienceResponseHypotheses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "responseIntent",
+              "scope"
+            ],
+            "properties": {
+              "responseIntent": {
+                "type": "string"
+              },
+              "scope": {
+                "const": "possible-response-not-individual-feeling"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "confidenceMeaning": {
+                "type": "string"
+              },
+              "rationaleCodes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expressionIntent",
+        "status",
+        "userActionRequired"
+      ],
+      "properties": {
+        "expressionIntent": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "suggested",
+            "withheld",
+            "unsupported",
+            "not-recommended"
+          ]
+        },
+        "userActionRequired": {
+          "const": true
+        },
+        "rationaleCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "platformMapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "available",
+                "unavailable",
+                "not-requested",
+                "culturally-unverified"
+              ]
+            },
+            "actionId": {
+              "type": "string"
+            },
+            "mappingVersion": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "abstained",
+        "automaticActionPermitted",
+        "userChoiceRequired"
+      ],
+      "properties": {
+        "abstained": {
+          "type": "boolean"
+        },
+        "abstentionReasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "automaticActionPermitted": {
+          "const": false
+        },
+        "userChoiceRequired": {
+          "const": true
+        },
+        "safetyFlags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "providerId",
+        "providerType"
+      ],
+      "properties": {
+        "providerId": {
+          "type": "string"
+        },
+        "providerType": {
+          "enum": [
+            "rule-based",
+            "machine-learning",
+            "human",
+            "hybrid"
+          ]
+        },
+        "modelIdentifier": {
+          "type": "string"
+        },
+        "modelVersion": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "vocabularyVersions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "processingNotice": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

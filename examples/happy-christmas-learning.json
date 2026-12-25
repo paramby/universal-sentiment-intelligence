@@ -1,0 +1,101 @@
+{
+  "usiVersion": "0.1-draft",
+  "messageType": "analysis_result",
+  "requestId": "urn:example:usi:request:christmas-001",
+  "content": {
+    "modality": "text",
+    "language": "en",
+    "contextHints": [
+      "seasonal-greeting",
+      "learning-related-goodwill"
+    ]
+  },
+  "analysis": {
+    "authorContext": {
+      "interpretationStatus": "available",
+      "expressedAffect": [
+        {
+          "label": "positive-or-warm-tone",
+          "vocabulary": "usi-provisional-tone-vocabulary",
+          "epistemicStatus": "inferred-from-content",
+          "confidence": 0.78,
+          "confidenceMeaning": "uncalibrated illustrative score; not a probability"
+        }
+      ],
+      "communicativeIntents": [
+        {
+          "label": "send_greeting_or_goodwill",
+          "vocabulary": "usi-expression-intent@0.1-draft",
+          "epistemicStatus": "inferred-from-content",
+          "confidence": 0.94,
+          "confidenceMeaning": "uncalibrated illustrative score"
+        }
+      ]
+    },
+    "audienceResponseHypotheses": [
+      {
+        "responseIntent": "celebrate",
+        "scope": "possible-response-not-individual-feeling",
+        "confidence": 0.84,
+        "confidenceMeaning": "uncalibrated illustrative score",
+        "rationaleCodes": [
+          "GREETING_OR_OCCASION"
+        ],
+        "limitations": [
+          "Audience preferences and cultural context are unknown."
+        ]
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "expressionIntent": "send_greeting_or_goodwill",
+      "status": "suggested",
+      "userActionRequired": true,
+      "rationaleCodes": [
+        "RECIPROCAL_GREETING"
+      ],
+      "platformMapping": {
+        "status": "not-requested"
+      }
+    },
+    {
+      "expressionIntent": "celebrate",
+      "status": "suggested",
+      "userActionRequired": true,
+      "rationaleCodes": [
+        "POSITIVE_OCCASION"
+      ],
+      "platformMapping": {
+        "status": "not-requested"
+      }
+    },
+    {
+      "expressionIntent": "appreciate",
+      "status": "suggested",
+      "userActionRequired": true,
+      "rationaleCodes": [
+        "POSITIVE_MESSAGE"
+      ],
+      "platformMapping": {
+        "status": "not-requested"
+      }
+    }
+  ],
+  "policy": {
+    "abstained": false,
+    "automaticActionPermitted": false,
+    "userChoiceRequired": true,
+    "safetyFlags": []
+  },
+  "provenance": {
+    "providerId": "usi-reference-example",
+    "providerType": "rule-based",
+    "modelIdentifier": "illustrative",
+    "modelVersion": "0.1",
+    "vocabularyVersions": [
+      "usi-expression-intent@0.1-draft"
+    ],
+    "processingNotice": "Synthetic example; confidence values are illustrative and not calibrated."
+  }
+}

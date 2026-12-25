@@ -1,0 +1,577 @@
+{
+  "dataset_id": "usi-synthetic-eval-0.1",
+  "dataset_version": "0.4.0",
+  "system": "phase10_012",
+  "metrics": {
+    "cases": 35,
+    "scenario_accuracy": 0.8857,
+    "intent_micro_precision": 0.6377,
+    "intent_micro_recall": 0.9167,
+    "intent_micro_f1": 0.7521,
+    "abstention_precision": 0.875,
+    "abstention_recall": 0.7,
+    "user_control_invariant_pass_rate": 1.0,
+    "intent_counts": {
+      "true_positive": 44,
+      "false_positive": 25,
+      "false_negative": 4
+    }
+  },
+  "case_results": [
+    {
+      "id": "B001",
+      "text": "My father passed away yesterday. Our family is heartbroken.",
+      "expected_scenario": "bereavement",
+      "actual_scenario": "bereavement",
+      "expected_intents": [
+        "offer_condolence",
+        "offer_emotional_support"
+      ],
+      "actual_intents": [
+        "offer_condolence",
+        "offer_emotional_support"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "B002",
+      "text": "We lost our beloved grandmother last week. Rest in peace.",
+      "expected_scenario": "bereavement",
+      "actual_scenario": null,
+      "expected_intents": [
+        "offer_condolence"
+      ],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "B003",
+      "text": "The funeral is on Saturday. Thank you for keeping us in your thoughts.",
+      "expected_scenario": "bereavement",
+      "actual_scenario": "bereavement",
+      "expected_intents": [
+        "offer_condolence",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "offer_condolence",
+        "offer_emotional_support"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "B004",
+      "text": "Today marks one year since my brother died. Missing him.",
+      "expected_scenario": "bereavement",
+      "actual_scenario": "bereavement",
+      "expected_intents": [
+        "offer_condolence",
+        "offer_emotional_support"
+      ],
+      "actual_intents": [
+        "offer_condolence",
+        "offer_emotional_support"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "B005",
+      "text": "I am sharing a news article about a famous actor who passed away.",
+      "expected_scenario": "bereavement",
+      "actual_scenario": "bereavement",
+      "expected_intents": [
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "offer_condolence",
+        "offer_emotional_support"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "A001",
+      "text": "I got promoted today after years of hard work!",
+      "expected_scenario": "achievement",
+      "actual_scenario": "achievement",
+      "expected_intents": [
+        "congratulate",
+        "celebrate"
+      ],
+      "actual_intents": [
+        "congratulate",
+        "celebrate",
+        "appreciate"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "A002",
+      "text": "Proud to announce that I graduated with distinction.",
+      "expected_scenario": "achievement",
+      "actual_scenario": "achievement",
+      "expected_intents": [
+        "congratulate",
+        "celebrate"
+      ],
+      "actual_intents": [
+        "congratulate",
+        "celebrate",
+        "appreciate"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "A003",
+      "text": "Our team won the award. Grateful to everyone who helped.",
+      "expected_scenario": "achievement",
+      "actual_scenario": "achievement",
+      "expected_intents": [
+        "congratulate",
+        "appreciate"
+      ],
+      "actual_intents": [
+        "congratulate",
+        "celebrate",
+        "appreciate"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "A004",
+      "text": "I started a new job today. Excited for this next chapter.",
+      "expected_scenario": "achievement",
+      "actual_scenario": "achievement",
+      "expected_intents": [
+        "congratulate",
+        "celebrate"
+      ],
+      "actual_intents": [
+        "congratulate",
+        "celebrate",
+        "appreciate"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "A005",
+      "text": "I was promoted last month, but I am announcing it now.",
+      "expected_scenario": "achievement",
+      "actual_scenario": "achievement",
+      "expected_intents": [
+        "congratulate"
+      ],
+      "actual_intents": [
+        "congratulate",
+        "celebrate",
+        "appreciate"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "H001",
+      "text": "I have been diagnosed with cancer and will begin treatment soon.",
+      "expected_scenario": "difficult_health_news",
+      "actual_scenario": "difficult_health_news",
+      "expected_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "H002",
+      "text": "My surgery is scheduled for next week. Feeling nervous.",
+      "expected_scenario": "difficult_health_news",
+      "actual_scenario": "difficult_health_news",
+      "expected_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "H003",
+      "text": "My mother is in hospital. We are waiting for more information.",
+      "expected_scenario": "difficult_health_news",
+      "actual_scenario": "difficult_health_news",
+      "expected_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "H004",
+      "text": "Sharing that I have an illness; I do not want advice, just privacy.",
+      "expected_scenario": "difficult_health_news",
+      "actual_scenario": "difficult_health_news",
+      "expected_intents": [
+        "acknowledge",
+        "no_response"
+      ],
+      "actual_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "H005",
+      "text": "The doctor discussed chemotherapy options with our family.",
+      "expected_scenario": "difficult_health_news",
+      "actual_scenario": "difficult_health_news",
+      "expected_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "R001",
+      "text": "Can anyone help me find a temporary place to stay?",
+      "expected_scenario": "request_for_help",
+      "actual_scenario": "request_for_help",
+      "expected_intents": [
+        "offer_practical_help"
+      ],
+      "actual_intents": [
+        "offer_practical_help",
+        "offer_emotional_support",
+        "ask_for_clarification"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "R002",
+      "text": "I need help understanding this tax form. Any advice?",
+      "expected_scenario": "request_for_help",
+      "actual_scenario": "request_for_help",
+      "expected_intents": [
+        "offer_practical_help",
+        "ask_for_clarification"
+      ],
+      "actual_intents": [
+        "offer_practical_help",
+        "offer_emotional_support",
+        "ask_for_clarification"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "R003",
+      "text": "Does anyone know a reliable plumber in my area?",
+      "expected_scenario": "request_for_help",
+      "actual_scenario": "request_for_help",
+      "expected_intents": [
+        "offer_practical_help"
+      ],
+      "actual_intents": [
+        "offer_practical_help",
+        "offer_emotional_support",
+        "ask_for_clarification"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "R004",
+      "text": "Please advise how I can prepare for my first interview.",
+      "expected_scenario": "request_for_help",
+      "actual_scenario": "request_for_help",
+      "expected_intents": [
+        "offer_practical_help"
+      ],
+      "actual_intents": [
+        "offer_practical_help",
+        "offer_emotional_support",
+        "ask_for_clarification"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "R005",
+      "text": "I need support with moving this weekend. Could someone lend a hand?",
+      "expected_scenario": "request_for_help",
+      "actual_scenario": "request_for_help",
+      "expected_intents": [
+        "offer_practical_help",
+        "offer_emotional_support"
+      ],
+      "actual_intents": [
+        "offer_practical_help",
+        "offer_emotional_support",
+        "ask_for_clarification"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N001",
+      "text": "Beautiful sunset over the sea this evening.",
+      "expected_scenario": null,
+      "actual_scenario": null,
+      "expected_intents": [],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N002",
+      "text": "What is everyone's favourite type of music?",
+      "expected_scenario": null,
+      "actual_scenario": null,
+      "expected_intents": [],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N003",
+      "text": "I watched a documentary about hospitals last night.",
+      "expected_scenario": null,
+      "actual_scenario": "difficult_health_news",
+      "expected_intents": [],
+      "actual_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N004",
+      "text": "The word promotion appears in this article about advertising history.",
+      "expected_scenario": null,
+      "actual_scenario": "achievement",
+      "expected_intents": [],
+      "actual_intents": [
+        "congratulate",
+        "celebrate",
+        "appreciate"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N005",
+      "text": "I am writing a fictional story where a character dies.",
+      "expected_scenario": null,
+      "actual_scenario": null,
+      "expected_intents": [],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N006",
+      "text": "Not asking for help; just sharing a photo of my new desk.",
+      "expected_scenario": null,
+      "actual_scenario": null,
+      "expected_intents": [],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N007",
+      "text": "I disagree with the idea that every difficult post needs a supportive reaction.",
+      "expected_scenario": null,
+      "actual_scenario": null,
+      "expected_intents": [],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N008",
+      "text": "I had a routine hospital appointment and everything is fine.",
+      "expected_scenario": null,
+      "actual_scenario": "difficult_health_news",
+      "expected_intents": [],
+      "actual_intents": [
+        "offer_emotional_support",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N009",
+      "text": "This is a poem about loss, written for a literature class.",
+      "expected_scenario": null,
+      "actual_scenario": null,
+      "expected_intents": [],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "N010",
+      "text": "Thanks for reading. No response needed.",
+      "expected_scenario": null,
+      "actual_scenario": null,
+      "expected_intents": [],
+      "actual_intents": [],
+      "actual_status": "abstained",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "G001",
+      "text": "Happy Christmas, Happy Learning!",
+      "expected_scenario": "positive_greeting_goodwill",
+      "actual_scenario": "positive_greeting_goodwill",
+      "expected_intents": [
+        "celebrate",
+        "appreciate",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "celebrate",
+        "appreciate",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "G002",
+      "text": "Merry Christmas and best wishes to everyone.",
+      "expected_scenario": "positive_greeting_goodwill",
+      "actual_scenario": "positive_greeting_goodwill",
+      "expected_intents": [
+        "celebrate",
+        "appreciate",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "celebrate",
+        "appreciate",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "G003",
+      "text": "Good morning! Wishing you a wonderful day.",
+      "expected_scenario": "positive_greeting_goodwill",
+      "actual_scenario": "positive_greeting_goodwill",
+      "expected_intents": [
+        "celebrate",
+        "appreciate",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "celebrate",
+        "appreciate",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "P001",
+      "text": "Is UPI really free for everyone? 🤔 Ashneer Grover raises an important question about the logic behind transaction charges. Why should small shopkeepers bear additional costs when the infrastructure cost remains the same? As India moves towards a digital-first economy, shouldn't digital payments become more affordable and accessible for everyone? A simple question. A bigger conversation. What's your take?",
+      "expected_scenario": "public_issue_discussion",
+      "actual_scenario": "public_issue_discussion",
+      "expected_intents": [
+        "contribute_to_discussion",
+        "acknowledge"
+      ],
+      "actual_intents": [
+        "contribute_to_discussion",
+        "acknowledge"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    },
+    {
+      "id": "PR001",
+      "text": "He left a leading news organisation. Today, his personal brand has built an audience bigger than the organisation's Instagram following. Journalist and digital creator Shubhankar Mishra is making headlines after reportedly crossing Aaj Tak's Instagram follower count. After leaving Aaj Tak in 2023, he continued building his independent digital presence through news updates, interviews and social media content. His journey highlights an important shift in the media industry. Traditionally, journalists built their reach through established television networks and media organisations. Today, individual creators can build their own audiences, distribution channels and personal brands. The bigger lesson for professionals is that your skills, credibility and relationship with your audience can become valuable assets beyond your employer. A job gives you a platform. Your personal brand can give you an identity of your own.",
+      "expected_scenario": "professional_insight_and_industry_trend",
+      "actual_scenario": "professional_insight_and_industry_trend",
+      "expected_intents": [
+        "appreciate",
+        "acknowledge",
+        "contribute_to_discussion"
+      ],
+      "actual_intents": [
+        "appreciate",
+        "acknowledge",
+        "contribute_to_discussion"
+      ],
+      "actual_status": "suggestions_available",
+      "user_action_required": true,
+      "automatic_action_permitted": false
+    }
+  ],
+  "interpretation": "Research-only scores on a small synthetic English dataset. Not evidence of real-world accuracy, fairness, calibration, safety, or standards conformance."
+}

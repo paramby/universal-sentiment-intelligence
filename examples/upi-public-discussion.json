@@ -1,0 +1,103 @@
+{
+  "usiVersion": "0.1-draft",
+  "messageType": "analysis_result",
+  "requestId": "upi-public-discussion-001",
+  "content": {
+    "id": "urn:usi:example:upi-public-discussion",
+    "modality": "text",
+    "language": "en",
+    "contextHints": [
+      "public-issue-discussion",
+      "digital-payments",
+      "transaction-costs"
+    ]
+  },
+  "analysis": {
+    "authorContext": {
+      "interpretationStatus": "available",
+      "communicativeIntents": [
+        {
+          "label": "inviting_public_discussion",
+          "vocabulary": "usi-provisional-communicative-intents-0.1",
+          "epistemicStatus": "inferred-from-content",
+          "confidence": 0.78,
+          "confidenceMeaning": "Illustrative rule-based score; not a calibrated probability.",
+          "rationaleCodes": [
+            "OPEN_QUESTION",
+            "DISCUSSION_INVITATION"
+          ]
+        }
+      ]
+    },
+    "audienceResponseHypotheses": [
+      {
+        "responseIntent": "contribute_to_discussion",
+        "scope": "possible-response-not-individual-feeling",
+        "confidence": 0.84,
+        "confidenceMeaning": "Illustrative rule-based score; not a calibrated probability.",
+        "rationaleCodes": [
+          "OPEN_PUBLIC_DISCUSSION"
+        ],
+        "limitations": [
+          "Do not assume agreement or disagreement.",
+          "A contribution may add evidence, explain a trade-off or offer a respectful alternative perspective."
+        ]
+      },
+      {
+        "responseIntent": "acknowledge",
+        "scope": "possible-response-not-individual-feeling",
+        "confidence": 0.66,
+        "confidenceMeaning": "Illustrative rule-based score; not a calibrated probability.",
+        "rationaleCodes": [
+          "DISCUSSION_ACKNOWLEDGEMENT_MAY_FIT"
+        ],
+        "limitations": [
+          "Acknowledge the discussion without implying endorsement."
+        ]
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "expressionIntent": "contribute_to_discussion",
+      "status": "suggested",
+      "userActionRequired": true,
+      "rationaleCodes": [
+        "OPEN_PUBLIC_DISCUSSION"
+      ],
+      "platformMapping": {
+        "status": "not-requested"
+      }
+    },
+    {
+      "expressionIntent": "acknowledge",
+      "status": "suggested",
+      "userActionRequired": true,
+      "rationaleCodes": [
+        "DISCUSSION_ACKNOWLEDGEMENT_MAY_FIT"
+      ],
+      "platformMapping": {
+        "status": "not-requested"
+      }
+    }
+  ],
+  "policy": {
+    "abstained": false,
+    "automaticActionPermitted": false,
+    "userChoiceRequired": true,
+    "safetyFlags": [
+      "NO_ASSUMED_ENDORSEMENT",
+      "NO_READER_POSITION_INFERENCE"
+    ]
+  },
+  "provenance": {
+    "providerId": "usi-reference-rules",
+    "providerType": "rule-based",
+    "modelIdentifier": "usi-reference-python",
+    "modelVersion": "0.4.1",
+    "vocabularyVersions": [
+      "usi-expression-intent-0.1-draft"
+    ],
+    "processingNotice": "Illustrative example. No author emotion, reader position or agreement is inferred."
+  }
+}

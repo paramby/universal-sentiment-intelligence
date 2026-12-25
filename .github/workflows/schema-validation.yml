@@ -1,0 +1,28 @@
+name: Schema validation
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - name: Validate examples
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema = json.loads(Path("schema/usi-core-exchange.schema.json").read_text())
+          validator = Draft202012Validator(schema)
+          for path in [Path("examples/abstention.json"), Path("examples/happy-christmas-learning.json")]:
+              payload = json.loads(path.read_text())
+              errors = list(validator.iter_errors(payload))
+              if errors:
+                  raise SystemExit(f"{path}: " + "; ".join(e.message for e in errors))
+              print(f"{path}: PASS")
+          PY

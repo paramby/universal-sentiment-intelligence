@@ -1,0 +1,66 @@
+{
+  "vocabularyId": "usi-expression-intent",
+  "version": "0.1.1-draft",
+  "status": "provisional",
+  "language": "en",
+  "terms": [
+    {
+      "id": "offer_condolence",
+      "definition": "Express sympathy in response to loss or bereavement.",
+      "excludes": [
+        "claiming to know the recipient's feelings",
+        "unsolicited religious framing"
+      ]
+    },
+    {
+      "id": "offer_emotional_support",
+      "definition": "Communicate care, presence or willingness to listen."
+    },
+    {
+      "id": "celebrate",
+      "definition": "Share in or positively acknowledge a welcome event, occasion or good news."
+    },
+    {
+      "id": "congratulate",
+      "definition": "Recognise a person's achievement, milestone or success."
+    },
+    {
+      "id": "appreciate",
+      "definition": "Express gratitude or appreciation for an action, contribution or message."
+    },
+    {
+      "id": "acknowledge",
+      "definition": "Indicate that a message or disclosure has been noticed without necessarily endorsing it."
+    },
+    {
+      "id": "offer_practical_help",
+      "definition": "Offer concrete, practical assistance relevant to a stated need."
+    },
+    {
+      "id": "agree_or_endorse",
+      "definition": "Express agreement or endorsement of a stated view or proposal."
+    },
+    {
+      "id": "ask_for_clarification",
+      "definition": "Respectfully request clarification when meaning or context is insufficient."
+    },
+    {
+      "id": "send_greeting_or_goodwill",
+      "definition": "Send a social greeting, seasonal wish or general expression of goodwill."
+    },
+    {
+      "id": "no_response",
+      "definition": "Choose not to respond; this is a valid user choice, not a negative judgement."
+    },
+    {
+      "id": "contribute_to_discussion",
+      "definition": "Offer a relevant perspective, reasoned observation, evidence or constructive question in an open discussion without necessarily agreeing with the author.",
+      "excludes": [
+        "assuming agreement or endorsement",
+        "inferring a reader’s political, economic or personal position",
+        "personal attacks or engagement-bait"
+      ]
+    }
+  ],
+  "governanceNote": "Definitions and translations are provisional. Localisation requires community review; translations must not be assumed semantically identical."
+}
